@@ -1,0 +1,51 @@
+project:
+  name: TerraScope
+  version: 0.1.0
+  stage: foundation
+  description: >-
+    Research framework for urban expansion analysis and land-price dynamics
+    in the Kolkata Metropolitan Area.
+
+study_area:
+  name: Kolkata Metropolitan Area
+  country: India
+  state: West Bengal
+  boundary:
+    source: null  # Select an authoritative KMA boundary and record its provenance.
+    path: data/processed/boundaries/kma_boundary.gpkg
+    status: pending
+  crs:
+    geographic: EPSG:4326
+    projected: EPSG:32645  # UTM zone 45N; verify suitability for final boundary.
+
+grid:
+  cell_size_m: 500
+  sensitivity_cell_sizes_m: [1000]
+  origin_method: fixed_projected_origin  # Must be frozen and documented before analysis.
+
+periods:
+  historical_start_year: 2015
+  historical_end_year: 2026
+  forecast_years: [2028, 2030, 2035]
+  satellite_composite_season: dry_season  # Define exact month window in processing metadata.
+
+price_data:
+  target_unit: INR_per_sqft
+  target_type: pending  # transaction, government_benchmark, or asking_price; never mix silently.
+  currency: INR
+  require_transaction_date: true
+  require_source_provenance: true
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  features: data/features
+  models: models
+  reports: reports
+
+quality:
+  require_source_metadata: true
+  spatial_validation: blocked
+  temporal_validation: rolling_origin
+  report_prediction_uncertainty: true
