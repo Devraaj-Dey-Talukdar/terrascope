@@ -1,10 +1,9 @@
+from pathlib import Path
+
 import pytest
 import yaml
 
-from pathlib import Path
-
 from terrascope.config import ConfigError, load_config
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
